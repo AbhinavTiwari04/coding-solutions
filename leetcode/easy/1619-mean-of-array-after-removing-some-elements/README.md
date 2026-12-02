@@ -48,32 +48,20 @@ Output: 4.77778
 ## Solution
 
 **Language:** Java  
-**Runtime:** 18 ms (beats 5.35%)  
-**Memory:** 46.4 MB (beats 92.21%)  
-**Submitted:** 2026-12-02T11:28:14.363Z  
+**Runtime:** 6 ms (beats 95.13%)  
+**Memory:** 47 MB (beats 25.06%)  
+**Submitted:** 2026-12-02T11:34:15.971Z  
 
 ```java
 class Solution {
     public double trimMean(int[] arr) {
-        int small=(int)(arr.length*0.05);
-        int big=small;
-        PriorityQueue<Integer>pq=new PriorityQueue<>();
-        for(int k:arr){
-            pq.offer(k);
+        int five=(int)(arr.length*0.05);
+        Arrays.sort(arr);
+        double sum=0,count=0;
+        for(int i=five;i<arr.length-five;i++){
+            count++;
+            sum+=arr[i];
         }
-        while(small-->0){
-            pq.poll();
-        }
-        PriorityQueue<Integer>p=new PriorityQueue<>(Collections.reverseOrder());
-        while(!pq.isEmpty())
-            p.offer(pq.poll());
-        while(big-->0){
-            p.poll();
-        }
-        double count=p.size(), sum=0;
-        while(!p.isEmpty())
-            sum+=p.poll();
-        
         return sum/count;
     }
 }
