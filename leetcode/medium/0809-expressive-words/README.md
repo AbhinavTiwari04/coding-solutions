@@ -51,25 +51,19 @@ Output: 3
 ## Solution
 
 **Language:** Java  
-**Runtime:** 22 ms (beats 6.48%)  
-**Memory:** 49.3 MB (beats 5.12%)  
-**Submitted:** 2026-12-04T13:30:14.274Z  
+**Runtime:** 1 ms (beats 100.00%)  
+**Memory:** 42.5 MB (beats 93.52%)  
+**Submitted:** 2026-12-04T13:32:05.853Z  
 
 ```java
 class Solution {
     public int expressiveWords(String ref, String[] words) {
         int c=0;
-        for(String a:words){
-            if(expresso(a,ref)){
-                System.out.println(a);
-                c++;
-            }
-        }
+        for(String a:words)
+            if(expresso(a,ref))c++;
         return c;
     }
     public boolean expresso(String a, String ref){
-        // if(ref.length()<a.length())return false;
-
         int l=0,r=0;
         while(l<a.length()){
             //workstation string
@@ -79,7 +73,6 @@ class Solution {
                 l++;
                 t++;
             }
-            
             // master string
             int t2=0;
             while(r<ref.length()){
@@ -88,15 +81,11 @@ class Solution {
                 r++;
             }
             r--;
-            if(t2==2 && t!=t2){
-            System.out.println("here up "+t+" t "+t2+" "+x);
-            return false;
-            }
-            if(t>t2){
-            System.out.println("here at,"+t+" t "+t2+" "+a);
-            return false;
-            }
-              l++;r++;  
+            
+            if(t2==2 && t!=t2)return false;
+            if(t>t2)return false;
+            
+            l++;r++;  
         }
         if(r<ref.length())return false;
         return true;
