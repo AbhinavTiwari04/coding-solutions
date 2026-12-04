@@ -1,17 +1,11 @@
 class Solution {
     public int expressiveWords(String ref, String[] words) {
         int c=0;
-        for(String a:words){
-            if(expresso(a,ref)){
-                System.out.println(a);
-                c++;
-            }
-        }
+        for(String a:words)
+            if(expresso(a,ref))c++;
         return c;
     }
     public boolean expresso(String a, String ref){
-        // if(ref.length()<a.length())return false;
-
         int l=0,r=0;
         while(l<a.length()){
             //workstation string
@@ -21,7 +15,6 @@ class Solution {
                 l++;
                 t++;
             }
-            
             // master string
             int t2=0;
             while(r<ref.length()){
@@ -30,15 +23,11 @@ class Solution {
                 r++;
             }
             r--;
-            if(t2==2 && t!=t2){
-            System.out.println("here up "+t+" t "+t2+" "+x);
-            return false;
-            }
-            if(t>t2){
-            System.out.println("here at,"+t+" t "+t2+" "+a);
-            return false;
-            }
-              l++;r++;  
+            
+            if(t2==2 && t!=t2)return false;
+            if(t>t2)return false;
+            
+            l++;r++;  
         }
         if(r<ref.length())return false;
         return true;
