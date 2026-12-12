@@ -57,9 +57,9 @@ We return the array [2,1].
 ## Solution
 
 **Language:** Java  
-**Runtime:** 33 ms (beats 85.92%)  
-**Memory:** 147.2 MB (beats 7.88%)  
-**Submitted:** 2026-12-12T15:44:31.059Z  
+**Runtime:** 36 ms (beats 80.90%)  
+**Memory:** 147.7 MB (beats 5.65%)  
+**Submitted:** 2026-12-12T15:44:50.519Z  
 
 ```java
 class Solution {
@@ -73,8 +73,8 @@ class Solution {
             int k=mp.get(a[0]);
             nums[k]=a[1];
             mp.put(a[1],k);
-            // mp.remove(k);
         }
+        
         return nums;
     }
 }
