@@ -9,8 +9,8 @@ class Solution {
             int k=mp.get(a[0]);
             nums[k]=a[1];
             mp.put(a[1],k);
-            // mp.remove(k);
         }
+        
         return nums;
     }
 }
