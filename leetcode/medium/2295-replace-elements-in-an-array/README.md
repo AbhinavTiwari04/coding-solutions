@@ -59,35 +59,22 @@ We return the array [2,1].
 ## Solution
 
 **Language:** Java  
-**Runtime:** 104 ms (beats 5.27%)  
-**Memory:** 166.3 MB (beats 5.65%)  
-**Submitted:** 2026-12-12T15:00:13.897Z  
+**Runtime:** 43 ms (beats 55.23%)  
+**Memory:** 141 MB (beats 75.58%)  
+**Submitted:** 2026-12-12T15:37:03.246Z  
 
 ```java
 class Solution {
     public int[] arrayChange(int[] nums, int[][] o) {
-        Map<Integer, HashSet<Integer>>mp=new HashMap<>();
+        Map<Integer,Integer>mp=new HashMap<>();
 
-        for(int i=0;i<nums.length;i++){
-            if(mp.containsKey(nums[i]))
-                mp.get(nums[i]).add(i);
-            else {
-                HashSet<Integer>hs=new HashSet<>();
-                hs.add(i);
-                mp.put(nums[i],hs);
-            }
-        }
+        for(int i=0;i<nums.length;i++)
+            mp.put(nums[i],i);
         
         for(int a[]:o){
             int k=a[0], v=a[1];
-            HashSet<Integer>h=mp.get(k);
-            for(Integer p:h){
-                nums[p]=v;
-            }
-            // if(mp.containsKey(v))
-            // mp.get(v).addAll(h);
-            // else
-            mp.put(v,h);
+            nums[mp.get(k)]=v;
+            mp.put(v,mp.get(k));
             mp.remove(k);
         }
         return nums;
