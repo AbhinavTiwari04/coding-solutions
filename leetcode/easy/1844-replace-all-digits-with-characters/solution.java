@@ -1,19 +1,12 @@
 class Solution {
     public String replaceDigits(String s) {
-        StringBuilder sb=new StringBuilder();
-        sb.append(s.charAt(0));
-        int p=0;
-        char x='1',y='2';
-        for(int i=1;i<s.length();i++){
-        x=s.charAt(i);
-        if(i%2==0)
-        sb.append(x);
-        else{
-            y=s.charAt(i-1);
-            p=Integer.parseInt(x+"");
-            sb.append((char)(y+p)+"");
+        char sb[]=s.toCharArray();
+        for(int i=1;i<sb.length;i++){
+        if(i%2!=0){
+            int p=sb[i]-'0';
+            sb[i]=(char)(sb[i-1]+p);
         }
         }
-        return sb.toString();
+        return new String(sb);
     }
 }
