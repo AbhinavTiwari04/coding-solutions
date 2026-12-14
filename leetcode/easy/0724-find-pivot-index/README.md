@@ -63,9 +63,9 @@ Right sum = nums[1] + nums[2] = 1 + -1 = 0
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 100.00%)  
-**Memory:** 46.6 MB (beats 89.18%)  
-**Submitted:** 2026-12-14T11:31:41.432Z  
+**Runtime:** 2 ms (beats 31.36%)  
+**Memory:** 46.8 MB (beats 55.27%)  
+**Submitted:** 2026-12-14T11:34:22.756Z  
 
 ```java
 class Solution {
