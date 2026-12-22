@@ -4,9 +4,9 @@
 
 ## Problem
 
-You are given an array of integers `nums` and an integer `target`, return  *indices of the two numbers such that they add up to `target`*.
+You are given an array of integers `nums` and an integer `target`, return *indices of the two numbers such that they add up to `target`*.
 
-You may assume that each input would have  ***exactly *one solution**, and you may not use the* same* element twice.
+You may assume that each input would have ***exactly *one solution**, and you may not use the* same* element twice.
 
 You can return the answer in any order.
 
@@ -16,9 +16,9 @@ Original
 Java
  **Example 1:** 
 
- **Input:**  `nums = [2,7,11,15], target = 9`
+ **Input:** `nums = [2,7,11,15], target = 9`
 
- **Output:**  `[0,1]`
+ **Output:** `[0,1]`
 
  **Explanation:** 
 
@@ -26,9 +26,9 @@ The sum of `nums[0]` and `nums[1]` is `2 + 7 = 9`, which equals the target. Ther
 
  **Example 2:** 
 
- **Input:**  `nums = [3,2,4], target = 6`
+ **Input:** `nums = [3,2,4], target = 6`
 
- **Output:**  `[1,2]`
+ **Output:** `[1,2]`
 
  **Explanation:** 
 
@@ -36,9 +36,9 @@ The sum of `nums[1]` and `nums[2]` is `2 + 4 = 6`, which equals the target. Ther
 
  **Example 3:** 
 
- **Input:**  `nums = [3,3], target = 6`
+ **Input:** `nums = [3,3], target = 6`
 
- **Output:**  `[0,1]`
+ **Output:** `[0,1]`
 
  **Explanation:** 
 
@@ -48,10 +48,10 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 
  **Constraints:** 
 
-- 2 <= nums.length <= 104
-- -109 <= nums[i] <= 109
-- -109 <= target <= 109
-- Only one valid answer exists.
+- `2 <= nums.length <= 104`
+- `-109 <= nums[i] <= 109`
+- `-109 <= target <= 109`
+- **Only one valid answer exists.** 
 
  
 
@@ -60,9 +60,9 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 59.83%)  
-**Memory:** 46.7 MB (beats 68.71%)  
-**Submitted:** 2026-11-19T18:15:35.267Z  
+**Runtime:** 3 ms (beats 59.87%)  
+**Memory:** 46.7 MB (beats 40.37%)  
+**Submitted:** 2026-12-22T11:40:52.837Z  
 
 ```java
 class Solution {
