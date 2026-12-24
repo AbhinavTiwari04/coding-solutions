@@ -11,14 +11,18 @@
  */
 public class Solution {
     public ListNode detectCycle(ListNode head) {
-        ListNode slow=head, fast=null;
-        if(head.next!=null && head.next.next!=null)
-        fast=head.next.next;
-
-        while(fast!=null && fast.next!=null&& fast.next.next!=null){
-          if(slow==fast)return slow;
+        ListNode slow=head, fast=head;
+        while(fast!=null && fast.next!=null){
           slow=slow.next;
           fast=fast.next.next;
+          if(slow==fast){
+            slow=head;
+            while(slow!=fast){
+                slow=slow.next;
+                fast=fast.next;
+            }
+            return slow;
+          }
         }
         return null;
     }
