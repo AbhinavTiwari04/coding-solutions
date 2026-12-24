@@ -54,9 +54,9 @@ Explanation: There is no cycle in the linked list.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.9 MB  
-**Submitted:** 2026-12-24T11:28:00.056Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 46.1 MB (beats 48.60%)  
+**Submitted:** 2026-12-24T11:46:42.660Z  
 
 ```java
 /**
@@ -72,14 +72,18 @@ Explanation: There is no cycle in the linked list.
  */
 public class Solution {
     public ListNode detectCycle(ListNode head) {
-        ListNode slow=head, fast=null;
-        if(head.next!=null && head.next.next!=null)
-        fast=head.next.next;
-
-        while(fast!=null && fast.next!=null&& fast.next.next!=null){
-          if(slow==fast)return slow;
+        ListNode slow=head, fast=head;
+        while(fast!=null && fast.next!=null){
           slow=slow.next;
           fast=fast.next.next;
+          if(slow==fast){
+            slow=head;
+            while(slow!=fast){
+                slow=slow.next;
+                fast=fast.next;
+            }
+            return slow;
+          }
         }
         return null;
     }
