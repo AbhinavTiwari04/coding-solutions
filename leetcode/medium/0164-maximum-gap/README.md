@@ -40,16 +40,16 @@ Explanation: The array contains less than 2 elements, therefore return 0.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms  
-**Memory:** 41.6 MB  
-**Submitted:** 2026-12-25T05:04:06.684Z  
+**Runtime:** 46 ms (beats 39.17%)  
+**Memory:** 90.6 MB (beats 24.37%)  
+**Submitted:** 2026-12-25T05:04:13.685Z  
 
 ```java
 class Solution {
     public int maximumGap(int[] nums) {
        int len=nums.length;
-       if(len==2)return nums[1]-nums[0];
        Arrays.sort(nums);
+       if(len==2)return nums[1]-nums[0];
        int gap=0;
        for(int i=1;i<len;i++)
         gap=Math.max(gap, nums[i]-nums[i-1]);
