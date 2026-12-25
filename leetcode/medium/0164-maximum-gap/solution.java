@@ -1,10 +1,13 @@
 class Solution {
     public int maximumGap(int[] nums) {
-       if(nums.length==2)return Math.abs(nums[0]-nums[1]);
+       int len=nums.length;
+       if(len==2)return nums[1]-nums[0];
        Arrays.sort(nums);
        int gap=0;
-       for(int i=1;i<nums.length-1;i++)
-        gap=Math.max(gap, Math.max(nums[i]-nums[i-1], nums[i+1]-nums[i]));
+       for(int i=1;i<len;i++)
+        gap=Math.max(gap, nums[i]-nums[i-1]);
+       if(len>2)
+        gap=Math.max(gap,nums[1]-nums[0]);    
        return gap;
     }
 }
