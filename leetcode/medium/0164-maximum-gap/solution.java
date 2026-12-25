@@ -6,7 +6,7 @@ class Solution {
         return Math.max(nums[1]-nums[0], nums[2]-nums[1]);
        }
        int gap=0;
-       for(int i=1;i<nums.length-2;i++){
+       for(int i=1;i<nums.length-1;i++){
         int left=Math.abs(nums[i]-nums[i-1]);
         int right=Math.abs(nums[i]-nums[i+1]);
         gap=Math.max(gap, Math.max(left,right));
