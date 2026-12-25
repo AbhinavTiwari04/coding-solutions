@@ -41,13 +41,17 @@ Explanation: The array contains less than 2 elements, therefore return 0.
 
 **Language:** Java  
 **Runtime:** 2 ms  
-**Memory:** 41.7 MB  
-**Submitted:** 2026-12-25T04:51:26.402Z  
+**Memory:** 41.9 MB  
+**Submitted:** 2026-12-25T04:55:39.458Z  
 
 ```java
 class Solution {
     public int maximumGap(int[] nums) {
+       if(nums.length==2)return Math.abs(nums[0]-nums[1]);
        Arrays.sort(nums);
+       if(nums.length==3){
+        return Math.max(nums[1]-nums[0], nums[2]-nums[1]);
+       }
        int gap=0;
        for(int i=1;i<nums.length-2;i++){
         int left=Math.abs(nums[i]-nums[i-1]);
