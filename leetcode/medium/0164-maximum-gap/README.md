@@ -40,9 +40,9 @@ Explanation: The array contains less than 2 elements, therefore return 0.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms  
-**Memory:** 41.9 MB  
-**Submitted:** 2026-12-25T04:55:39.458Z  
+**Runtime:** 51 ms (beats 10.37%)  
+**Memory:** 90.4 MB (beats 43.88%)  
+**Submitted:** 2026-12-25T04:56:11.609Z  
 
 ```java
 class Solution {
@@ -53,7 +53,7 @@ class Solution {
         return Math.max(nums[1]-nums[0], nums[2]-nums[1]);
        }
        int gap=0;
-       for(int i=1;i<nums.length-2;i++){
+       for(int i=1;i<nums.length-1;i++){
         int left=Math.abs(nums[i]-nums[i-1]);
         int right=Math.abs(nums[i]-nums[i+1]);
         gap=Math.max(gap, Math.max(left,right));
