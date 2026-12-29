@@ -51,9 +51,9 @@ Java
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms  
-**Memory:** 41.2 MB  
-**Submitted:** 2026-12-29T17:26:09.589Z  
+**Runtime:** 3 ms (beats 1.94%)  
+**Memory:** 42.1 MB (beats 24.46%)  
+**Submitted:** 2026-12-29T17:39:03.904Z  
 
 ```java
 class Solution {
@@ -62,11 +62,15 @@ class Solution {
         String p=n+"";
         int net=0,i=0,j=p.length()-1;
         while(i<=j){
-            int n1=p.charAt(i++)-'0';
-            int n2=p.charAt(j--)-'0';
+            int n1=p.charAt(i)-'0';
+            int n2=p.charAt(j)-'0';
+            if(i!=j)
             net+=(n1*n1)+(n2*n2)-n1-n2;
+            else
+            net+=(n1*n1)-n1;
+            i++;j--;
+        // System.out.println(net+" net "+n1+ " n1 "+ n2+" n2 "+n1*n1+" n1*n2 "+ n2*n2+" n2*n2");
         }
-        System.out.print(net);
         return net>=50?true:false;        
     }
 }
