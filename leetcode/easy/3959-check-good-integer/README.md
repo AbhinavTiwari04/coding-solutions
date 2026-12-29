@@ -51,25 +51,18 @@ Java
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 1.94%)  
-**Memory:** 42.1 MB (beats 24.46%)  
-**Submitted:** 2026-12-29T17:39:03.904Z  
+**Runtime:** 1 ms (beats 100.00%)  
+**Memory:** 42.3 MB (beats 11.31%)  
+**Submitted:** 2026-12-29T17:40:29.301Z  
 
 ```java
 class Solution {
     public boolean checkGoodInteger(int n) {
-        if(n<8)return false;
-        String p=n+"";
-        int net=0,i=0,j=p.length()-1;
-        while(i<=j){
-            int n1=p.charAt(i)-'0';
-            int n2=p.charAt(j)-'0';
-            if(i!=j)
-            net+=(n1*n1)+(n2*n2)-n1-n2;
-            else
-            net+=(n1*n1)-n1;
-            i++;j--;
-        // System.out.println(net+" net "+n1+ " n1 "+ n2+" n2 "+n1*n1+" n1*n2 "+ n2*n2+" n2*n2");
+        int net=0;
+        while(n>0){
+            int t=n%10;
+            n/=10;
+            net+=t*t-t;
         }
         return net>=50?true:false;        
     }
