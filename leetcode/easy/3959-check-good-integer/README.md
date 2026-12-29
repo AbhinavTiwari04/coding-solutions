@@ -52,17 +52,16 @@ Java
 
 **Language:** Java  
 **Runtime:** 1 ms (beats 100.00%)  
-**Memory:** 42.3 MB (beats 11.31%)  
-**Submitted:** 2026-12-29T17:40:29.301Z  
+**Memory:** 42.1 MB (beats 24.46%)  
+**Submitted:** 2026-12-29T17:42:07.237Z  
 
 ```java
 class Solution {
     public boolean checkGoodInteger(int n) {
         int net=0;
         while(n>0){
-            int t=n%10;
+            net+=(n%10)*(n%10)-(n%10);
             n/=10;
-            net+=t*t-t;
         }
         return net>=50?true:false;        
     }
