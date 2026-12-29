@@ -1,5 +1,6 @@
 class Solution {
     public boolean checkGoodInteger(int n) {
+        if(n<8)return false;
         String p=n+"";
         int net=0,i=0,j=p.length()-1;
         while(i<=j){
