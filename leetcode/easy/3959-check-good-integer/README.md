@@ -52,12 +52,13 @@ Java
 
 **Language:** Java  
 **Runtime:** 1 ms  
-**Memory:** 40.9 MB  
-**Submitted:** 2026-12-29T17:25:10.121Z  
+**Memory:** 41.2 MB  
+**Submitted:** 2026-12-29T17:26:09.589Z  
 
 ```java
 class Solution {
     public boolean checkGoodInteger(int n) {
+        if(n<8)return false;
         String p=n+"";
         int net=0,i=0,j=p.length()-1;
         while(i<=j){
